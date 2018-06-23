@@ -4,7 +4,7 @@
 message() {
     echo "| iconName=dropboxstatus-$1"
     echo "---"
-    echo "Open folder | href=file:///home/carlos/Dropbox iconName=folder"
+    echo "Open folder | href=file:///home/<user>/Dropbox iconName=folder"
     echo "Visit site | href=https://www.dropbox.com iconName=network"
     [[ $1 == "x" ]] && echo "Restart | bash='dropbox-cli start' " \
 			    "iconName=player_start terminal=false"
@@ -16,4 +16,4 @@ case $(dropbox-cli status) in
 esac
 ```
 
-Save as `~/.config/argos/dropbox.6s.sh`.
+Replace `<user>` with your user name and save as `~/.config/argos/dropbox.6s.sh`.
