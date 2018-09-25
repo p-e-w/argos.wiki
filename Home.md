@@ -9,7 +9,7 @@ Feel free to add your Argos plugins here, or anything else that might be helpful
 | [Multiple Factor Authentication (MFA)](https://github.com/daniperez/gnome-mfa) | Google Authenticator-like application to generate MFA codes. With copy-paste support. | <a href="https://raw.githubusercontent.com/daniperez/gnome-mfa/master/mfa.png"><img src="https://github.com/daniperez/gnome-mfa/raw/master/mfa.png" alt="MFA Screenshot" width="125px" height="100px" /></a>|
 | [[Dropbox Client]] | Shows dropbox status, allows to open site/folder and restart | |
 | [Pomodoro Timer](https://github.com/matryer/bitbar-plugins/blob/master/Time/pomodoro2.30s.sh) | Timer that uses Pomodoro timeboxing | <a href="https://i.imgur.com/WswKpT4.png"><img src="https://i.imgur.com/WswKpT4.png" alt="Pomodoro Timer Screenshot" /></a> |
-| [[Spotify extension]] | Displays currently playing song and provides some simple controls | <a href="https://i.imgur.com/IwYvsTb.png"><img src="https://i.imgur.com/IwYvsTb.png" alt="Spotify extension screenshot" /></a> |
+| [[Spotify extension]] | Displays currently playing song and provides some simple controls | <a href="https://i.imgur.com/bF2NGBr.png"><img src="https://i.imgur.com/bF2NGBr.png" alt="Spotify extension screenshot" /></a> |
 
 
     
