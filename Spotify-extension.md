@@ -5,7 +5,7 @@ If spotify isn't running, "Spotify is not running" is displayed together with a 
 
 ![](https://i.imgur.com/IwYvsTb.png)
 
-```
+```bash
 #!/bin/bash
 
 # if spotify is started
