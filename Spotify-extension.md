@@ -14,8 +14,9 @@ if [ "$(pidof spotify)" ]; then
     artist=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:"org.mpris.MediaPlayer2.Player" string:'Metadata'|egrep -A 2 "artist"|egrep -v "artist"|egrep -v "array"|cut -b 27-|cut -d '"' -f 1)
     title=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:'org.mpris.MediaPlayer2.Player' string:'Metadata'|egrep -A 1 "title"|egrep -v "title"|cut -b 44-|cut -d '"' -f 1)
     echo "$status: $artist - $title | iconName=spotify"
+    echo "---"
     
-    # show play or pause button depending on current status status
+    # show play or pause button depending on current status
     if [ "$status" == "Paused" -o "$status" == "Stopped" ]; then
         echo "Play | iconName=media-playback-start bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause' terminal=false"
     else 
@@ -24,6 +25,7 @@ if [ "$(pidof spotify)" ]; then
 
     # next button
     echo "Next | iconName=media-skip-forward bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next' terminal=false"
+
     # previous buton
     echo "Previous | iconName=media-skip-backward bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous' terminal=false"
 
@@ -32,6 +34,7 @@ if [ "$(pidof spotify)" ]; then
 
 else
     echo "Spotify is not running | iconName=spotify"
+    echo "---"
     echo "Start Spotify | iconName=spotify bash='spotify U%' terminal=false"
 
 fi
