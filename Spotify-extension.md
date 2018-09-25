@@ -1,12 +1,18 @@
 This is a simple Spotify extension that displays the currently playing/paused song with artist and title.
-There are also some simple controls to pause/play, got to next or previous song and to exit spotify. Exit Spotify uses [wmctrl](http://tripie.sweb.cz/utils/wmctrl/) which needs to be installed, or you can just remove the exit button from the script.
+There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses [wmctrl](http://tripie.sweb.cz/utils/wmctrl/) which needs to be installed, or you can just remove the exit button from the script.
 
 If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
 
-![](https://i.imgur.com/IwYvsTb.png)
+![Spotify extension screenshot running](https://i.imgur.com/bF2NGBr.png)
+![Spotify extension screenshot not running](https://i.imgur.com/fFhEEZs.png)
 
 ```bash
 #!/bin/bash
+
+# This is a simple Spotify extension that displays the currently playing/paused song with artist and title. There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses [wmctrl](http://tripie.sweb.cz/utils/wmctrl/) which needs to be installed, or you can just remove the exit button from the script. If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
+# ![Spotify extension screenshot running](https://i.imgur.com/bF2NGBr.png)
+# ![Spotify extension screenshot not running](https://i.imgur.com/fFhEEZs.png)
+# Made by [Skillzore](https://github.com/Skillzore)
 
 # if spotify is started
 if [ "$(pidof spotify)" ]; then
@@ -40,4 +46,6 @@ else
 fi
 ```
 
-Save as `
+Save as `~/.config/argos/spotify.1s.sh` and don't forget to make it executable!
+
+Made by [Skillzore](https://github.com/Skillzore)
