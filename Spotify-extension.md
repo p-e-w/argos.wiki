@@ -6,6 +6,10 @@ If spotify isn't running, "Spotify is not running" is displayed together with a 
 ![Spotify extension screenshot running](https://i.imgur.com/bF2NGBr.png)
 ![Spotify extension screenshot not running](https://i.imgur.com/fFhEEZs.png)
 
+**Note:** I have now added album, which is not represented in picture.
+
+To edit the text, change the `finalString` variable in the script to your liking.
+
 This is all done using [Mopidy](https://docs.mopidy.com/en/latest/), and their [Spotify extension](https://github.com/mopidy/mopidy-spotify). It should be included when installing Spotify (at least I can't remember installing it separately), but should you need to install it for some reason, [it can be found here](https://docs.mopidy.com/en/latest/installation/debian/#installing-extensions).
 
 ```bash
