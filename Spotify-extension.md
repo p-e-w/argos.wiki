@@ -26,7 +26,7 @@ if [ "$(pidof spotify)" ]; then
     album=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:Metadata | egrep -A 1 xesam:album | egrep -v xesam:album | cut -d '"' -f 2 | cut -d $'\n' -f 1)
     artist=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:Metadata |egrep -A 2 xesam:artist |egrep -v  xesam:artist |egrep -v  array |cut -d '"' -f 2)
     title=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:Metadata | egrep -A 1 xesam:title | egrep -v xesam:title | cut -d '"' -f 2)
-    finalString=$(echo "$status: $artist | $album - $title" | sed -e 's/&/\&amp;/' -e 's/|/\&#124;/')
+    finalString=$(echo "$status: $artist | $album | $title" | sed -e 's/&/\&amp;/g' -e 's/|/\&#124;/g')
     echo "$finalString | iconName=spotify"
     echo "---"
     
