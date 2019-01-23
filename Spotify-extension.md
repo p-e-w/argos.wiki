@@ -6,8 +6,6 @@ If spotify isn't running, "Spotify is not running" is displayed together with a 
 ![Spotify extension screenshot running](https://i.imgur.com/R8xiuBT.png)
 ![Spotify extension screenshot not running](https://i.imgur.com/Re7fPg7.png)
 
-**Note:** I have now added album, which is not represented in picture.
-
 To edit the text, change the string variable `finalString` in the script to your liking. To change the shortening threshold, change the variable `maxDisplayLength` to your desired length. To change the color of the Artist, Album and Title in the menu, change the variable `detailColor`.
 
 This is all done using python and [Mopidy](https://docs.mopidy.com/en/latest/), and their [Spotify extension](https://github.com/mopidy/mopidy-spotify). It should be included when installing Spotify (at least I can't remember installing it separately), but should you need to install it for some reason, [it can be found here](https://docs.mopidy.com/en/latest/installation/debian/#installing-extensions). The script uses the python module psutil, install it using `pip install psutil`. You also need python-dbus, install it using `sudo apt install python-dbus`.
