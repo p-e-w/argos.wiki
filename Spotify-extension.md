@@ -3,8 +3,8 @@ There are also some simple controls to pause/play, go to next or previous song a
 
 If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
 
-![Spotify extension screenshot running](https://i.imgur.com/bF2NGBr.png)
-![Spotify extension screenshot not running](https://i.imgur.com/fFhEEZs.png)
+![Spotify extension screenshot running](https://i.imgur.com/R8xiuBT.png)
+![Spotify extension screenshot not running](https://i.imgur.com/Re7fPg7.png)
 
 **Note:** I have now added album, which is not represented in picture.
 
