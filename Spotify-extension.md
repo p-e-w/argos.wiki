@@ -8,7 +8,7 @@ If spotify isn't running, "Spotify is not running" is displayed together with a 
 
 **Note:** I have now added album, which is not represented in picture.
 
-To edit the text, change the string variable below the comment **Edit display string here** in the script to your liking.
+To edit the text, change the string variable `finalString` in the script to your liking. To change the shortening threshold, change the variable `maxDisplayLength` to your desired length. To change the color of the Artist, Album and Title in the menu, change the variable `detailColor`.
 
 This is all done using python and [Mopidy](https://docs.mopidy.com/en/latest/), and their [Spotify extension](https://github.com/mopidy/mopidy-spotify). It should be included when installing Spotify (at least I can't remember installing it separately), but should you need to install it for some reason, [it can be found here](https://docs.mopidy.com/en/latest/installation/debian/#installing-extensions). The script uses the python module psutil, install it using `pip install psutil`. You also need python-dbus, install it using `sudo apt install python-dbus`.
 
@@ -31,11 +31,27 @@ This is all done using python and [Mopidy](https://docs.mopidy.com/en/latest/), 
 import dbus
 import psutil
 
+maxDisplayLength = 20
+detailColor = "#777777"
+
+# Check if process name is running
 def isRunning(name):
     for proc in psutil.process_iter():
-        if proc.name() == name:
+        if(proc.name() == name):
             return True
 
+# Shorten strings longer than maxDisplayLength to maxDisplayLength and add ... after
+def maybeShorten(string):
+    if(len(string) > maxDisplayLength):
+        return string[:maxDisplayLength] + "..." 
+    else:
+        return string
+
+# Replace special characters in string with the corresponding html entity number
+def cleanSpecialChars(string):
+    return string.replace("&","&#36;").replace("|","&#124;")
+    
+# Build menu item
 if(isRunning("spotify")):
     session_bus = dbus.SessionBus()
     spotify_bus = session_bus.get_object('org.mpris.MediaPlayer2.spotify', '/org/mpris/MediaPlayer2')
@@ -43,10 +59,24 @@ if(isRunning("spotify")):
     metadata = spotify_properties.Get('org.mpris.MediaPlayer2.Player', 'Metadata')
     playbackStatus = spotify_properties.Get('org.mpris.MediaPlayer2.Player', 'PlaybackStatus')
 
-    fixAmpChar = (playbackStatus + ": " + metadata['xesam:artist'][0] + " | " + metadata['xesam:album'] + " | " + metadata['xesam:title']).replace("&","&amp;")
-    finalString = fixAmpChar.replace("|","&#124;")
+    artist = cleanSpecialChars(metadata['xesam:artist'][0])
+    album = cleanSpecialChars(metadata['xesam:album'])
+    title = cleanSpecialChars(metadata['xesam:title'])
 
-    print(finalString + "  | iconName=spotify ")
+    finalArtist = maybeShorten(artist)
+    finalAlbum = maybeShorten(album)
+    finalTitle = maybeShorten(title)
+
+    # Edit this string to change display string
+    finalString = playbackStatus + ": " + finalArtist + " &#124; " + finalAlbum + " &#124; " + finalTitle
+
+    print(finalString + " | iconName=spotify")
+    print("---")
+
+    print("Artist: " + artist + " | color=" + detailColor)
+    print("Album: " + album + " | color=" + detailColor)
+    print("Title: " + title + " | color=" + detailColor)
+
     print("---")
 
     # show play or pause button depending on current status
