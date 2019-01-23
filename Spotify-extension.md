@@ -1,5 +1,5 @@
 This is a simple Spotify extension that displays the currently playing/paused song with artist and title.
-There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses a separate python script which needs to be created (included in a comment in the script), or you can just remove the exit button from the script.
+There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses a separate python script which needs to be created (included in a comment in the main script), or you can just remove the exit button from the script.
 
 If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
 
