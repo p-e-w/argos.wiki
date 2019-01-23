@@ -1,5 +1,5 @@
 This is a simple Spotify extension that displays the currently playing/paused song with artist and title.
-There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses [wmctrl](http://tripie.sweb.cz/utils/wmctrl/) which needs to be installed, or you can just remove the exit button from the script.
+There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses a separate python script which needs to be created, or you can just remove the exit button from the script.
 
 If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
 
@@ -8,52 +8,68 @@ If spotify isn't running, "Spotify is not running" is displayed together with a 
 
 **Note:** I have now added album, which is not represented in picture.
 
-To edit the text, change the `finalString` variable in the script to your liking.
+To edit the text, change the string variable below the comment **Edit display string here** in the script to your liking.
 
-This is all done using [Mopidy](https://docs.mopidy.com/en/latest/), and their [Spotify extension](https://github.com/mopidy/mopidy-spotify). It should be included when installing Spotify (at least I can't remember installing it separately), but should you need to install it for some reason, [it can be found here](https://docs.mopidy.com/en/latest/installation/debian/#installing-extensions).
+This is all done using python and [Mopidy](https://docs.mopidy.com/en/latest/), and their [Spotify extension](https://github.com/mopidy/mopidy-spotify). It should be included when installing Spotify (at least I can't remember installing it separately), but should you need to install it for some reason, [it can be found here](https://docs.mopidy.com/en/latest/installation/debian/#installing-extensions). The script uses the python module psutil, install it using `pip install psutil`. You also need python-dbus, install it using `sudo apt install python-dbus`.
 
-```bash
-#!/bin/bash
+```python
+#!/usr/bin/env python3
 
-# This is a simple Spotify extension that displays the currently playing/paused song with artist and title. There are also some simple controls to pause/play, go to next or previous song and to exit spotify. Exit Spotify uses [wmctrl](http://tripie.sweb.cz/utils/wmctrl/) which needs to be installed, or you can just remove the exit button from the script. If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
+# This is a simple Spotify extension that displays the currently playing/paused song with artist and title. There are also some simple controls to pause/play, go to next or previous song and to exit spotify. To kill the spotify application, a separate python script is used. If spotify isn't running, "Spotify is not running" is displayed together with a button to start Spotify.
+# Kill script:
+#import sys
+#import psutil
+#
+#for proc in psutil.process_iter():
+#        if proc.name() == sys.argv[1]:
+#            proc.kill()
+#
 # ![Spotify extension screenshot running](https://i.imgur.com/bF2NGBr.png)
 # ![Spotify extension screenshot not running](https://i.imgur.com/fFhEEZs.png)
 # Made by [Skillzore](https://github.com/Skillzore)
 
-# if spotify is started
-if [ "$(pidof spotify)" ]; then
-    status=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:PlaybackStatus | egrep -A 1 string | cut -d '"' -f 2)
-    album=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:Metadata | egrep -A 1 xesam:album | egrep -v xesam:album | cut -d '"' -f 2 | cut -d $'\n' -f 1)
-    artist=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:Metadata |egrep -A 2 xesam:artist |egrep -v  xesam:artist |egrep -v  array |cut -d '"' -f 2)
-    title=$(dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.freedesktop.DBus.Properties.Get string:org.mpris.MediaPlayer2.Player string:Metadata | egrep -A 1 xesam:title | egrep -v xesam:title | cut -d '"' -f 2)
-    finalString=$(echo "$status: $artist | $album | $title" | sed -e 's/&/\&amp;/g' -e 's/|/\&#124;/g')
-    echo "$finalString | iconName=spotify"
-    echo "---"
-    
+import dbus
+import psutil
+
+def isRunning(name):
+    for proc in psutil.process_iter():
+        if proc.name() == name:
+            return True
+
+if(isRunning("spotify")):
+    session_bus = dbus.SessionBus()
+    spotify_bus = session_bus.get_object('org.mpris.MediaPlayer2.spotify', '/org/mpris/MediaPlayer2')
+    spotify_properties = dbus.Interface(spotify_bus, 'org.freedesktop.DBus.Properties')
+    metadata = spotify_properties.Get('org.mpris.MediaPlayer2.Player', 'Metadata')
+    playbackStatus = spotify_properties.Get('org.mpris.MediaPlayer2.Player', 'PlaybackStatus')
+
+    fixAmpChar = (playbackStatus + ": " + metadata['xesam:artist'][0] + " | " + metadata['xesam:album'] + " | " + metadata['xesam:title']).replace("&","&amp;")
+    finalString = fixAmpChar.replace("|","&#124;")
+
+    print(finalString + "  | iconName=spotify ")
+    print("---")
+
     # show play or pause button depending on current status
-    if [ "$status" == "Paused" -o "$status" == "Stopped" ]; then
-        echo "Play | iconName=media-playback-start bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause' terminal=false"
-    else 
-	echo "Pause | iconName=media-playback-pause bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.PlayPause' terminal=false"
-    fi
+    if(playbackStatus == "Paused" or playbackStatus == "Stopped"):
+        print("Play | iconName=media-playback-start bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Play' terminal=false")
+    else:
+        print("Pause | iconName=media-playback-pause bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Pause' terminal=false")
 
     # next button
-    echo "Next | iconName=media-skip-forward bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next' terminal=false"
+    print("Next | iconName=media-skip-forward bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Next' terminal=false")
 
     # previous buton
-    echo "Previous | iconName=media-skip-backward bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous' terminal=false"
+    print("Previous | iconName=media-skip-backward bash='dbus-send --print-reply --dest=org.mpris.MediaPlayer2.spotify /org/mpris/MediaPlayer2 org.mpris.MediaPlayer2.Player.Previous' terminal=false")
 
     # exit spotify
-    echo "Exit Spotify | iconName=application-exit bash='wmctrl -xc spotify.Spotify' terminal=false"
+    print("Exit Spotify | iconName=application-exit bash='python3 /home/simonc/.config/argos/.kill.py spotify' terminal=false")
 
-else
-    echo "Spotify is not running | iconName=spotify"
-    echo "---"
-    echo "Start Spotify | iconName=spotify bash='spotify U%' terminal=false"
-
-fi
+else:
+    print("Spotify is not running | iconName=spotify")
+    print("---")
+    print("Start Spotify | iconName=spotify bash='spotify U%' terminal=false")
 ```
 
-Save as `~/.config/argos/spotify.1s.sh` and don't forget to make it executable!
+Save as `~/.config/argos/spotify.1s.py` and don't forget to make it executable!
 
 Made by [Skillzore](https://github.com/Skillzore)
