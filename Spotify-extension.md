@@ -24,8 +24,8 @@ This is all done using python and [Mopidy](https://docs.mopidy.com/en/latest/), 
 #        if proc.name() == sys.argv[1]:
 #            proc.kill()
 #
-# ![Spotify extension screenshot running](https://i.imgur.com/bF2NGBr.png)
-# ![Spotify extension screenshot not running](https://i.imgur.com/fFhEEZs.png)
+# ![Spotify extension screenshot running](https://i.imgur.com/QwXCofR.png)
+# ![Spotify extension screenshot not running](https://i.imgur.com/Re7fPg7.png)
 # Made by [Skillzore](https://github.com/Skillzore)
 
 import dbus
@@ -49,7 +49,7 @@ def maybeShorten(string):
 
 # Replace special characters in string with the corresponding html entity number
 def cleanSpecialChars(string):
-    return string.replace("&","&#36;").replace("|","&#124;")
+    return string.replace("&","&#38;").replace("|","&#124;")
     
 # Build menu item
 if(isRunning("spotify")):
@@ -67,12 +67,13 @@ if(isRunning("spotify")):
     finalAlbum = maybeShorten(album)
     finalTitle = maybeShorten(title)
 
-    # Edit this string to change display string
+    # Edit this string to change the display
     finalString = playbackStatus + ": " + finalArtist + " &#124; " + finalAlbum + " &#124; " + finalTitle
 
     print(finalString + " | iconName=spotify")
     print("---")
 
+    # Print full details in menu
     print("Artist: " + artist + " | color=" + detailColor)
     print("Album: " + album + " | color=" + detailColor)
     print("Title: " + title + " | color=" + detailColor)
