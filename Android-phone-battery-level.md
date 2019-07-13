@@ -13,7 +13,6 @@ if output.empty?
 end
 matches = output.match(/.*: (\d+)\s*/)
 charge = matches[1]
-full_notice = ''
-full_notice = " 🔋" if charge.to_i > 85
+full_notice = charge.to_i > 85 ? " 🔋" : ""
 print "📱 #{charge}%#{full_notice}\n"
 ```
