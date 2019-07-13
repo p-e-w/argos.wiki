@@ -3,7 +3,7 @@ This plugin shows the battery level of a connected Android phone.
 Requires ruby and adb.
 Check with `adb devices` that your phone is connected properly.
 
-```
+```ruby
 #!/usr/bin/env ruby
 
 output = `adb shell dumpsys battery | grep level`
