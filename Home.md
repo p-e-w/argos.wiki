@@ -10,6 +10,7 @@ Feel free to add your Argos plugins here, or anything else that might be helpful
 | [[Dropbox Client]] | Shows dropbox status, allows to open site/folder and restart | |
 | [Pomodoro Timer](https://github.com/matryer/bitbar-plugins/blob/master/Time/pomodoro2.30s.sh) | Timer that uses Pomodoro timeboxing | <a href="https://i.imgur.com/WswKpT4.png"><img src="https://i.imgur.com/WswKpT4.png" alt="Pomodoro Timer Screenshot" /></a> |
 | [[Spotify extension]] | Displays currently playing song and provides some simple controls | <a href="https://i.imgur.com/bF2NGBr.png"><img src="https://i.imgur.com/bF2NGBr.png" alt="Spotify extension screenshot" /></a> |
+| [[Android Phone Battery Level]] | Shows battery level of connected Android phone | |
 
 
     
