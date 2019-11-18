@@ -20,14 +20,14 @@ function urlencode {
     python -c "import sys, urllib as ul; print ul.quote_plus(sys.argv[1])" "$1"
 }
 function promptencodetocopy {
-    export TEXT=`zenity --entry --title = "Text to encode"`
+    export TEXT=`zenity --entry --title="Text to encode"`
     if [ "$TEXT"="" ]; then
         export TEXT=`pbpaste`
     fi
     urlencode "$TEXT" | pbcopy
 }
 function promptdecodetocopy {
-    export TEXT=`zenity --entry --title = "Text to decode"`
+    export TEXT=`zenity --entry --title="Text to decode"`
     if [ "$TEXT"="" ]; then
         export TEXT=`pbpaste`
     fi
