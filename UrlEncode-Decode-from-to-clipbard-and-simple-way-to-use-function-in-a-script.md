@@ -1,5 +1,7 @@
 Here is a simple way to encode & decode strings and save it straight into clipboard using xclip. Using zenity, we can prompt user for text input. Our code check if the text input is empty, in which case, it would use the content of our clipboard to encode/decode.
 
+![Imgur](https://i.imgur.com/F6dlOFG.png)
+
 The main purpose of this code is to demonstrate a clean way to write argos interactive menu to trigger function in the same argos.sh file. 
 
 ```bash
