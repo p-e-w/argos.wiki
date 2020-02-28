@@ -12,6 +12,6 @@ Feel free to add your Argos plugins here, or anything else that might be helpful
 | [[Spotify extension]] | Displays currently playing song and provides some simple controls | <a href="https://i.imgur.com/bF2NGBr.png"><img src="https://i.imgur.com/bF2NGBr.png" alt="Spotify extension screenshot" /></a> |
 | [[Android Phone Battery Level]] | Shows battery level of connected Android phone | |
 |[[UrlEncode Decode from to clipbard and simple way to use function in a script]]|Quickly Encode and Decode Urlencode|<img src="https://i.imgur.com/F6dlOFG.png">
-
+| [rubicl](https://github.com/kiamazi/rubicl) | simple Binary Clock | <a href="https://raw.githubusercontent.com/kiamazi/rubicl/master/rubicl.png"><img src="https://raw.githubusercontent.com/kiamazi/rubicl/master/rubicl.png" alt="rubicl Binary Clock" /></a> |
 
     
