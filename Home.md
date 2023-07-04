@@ -14,4 +14,4 @@ Feel free to add your Argos plugins here, or anything else that might be helpful
 | [[Android Phone Battery Level]] | Shows battery level of connected Android phone | |
 |[[UrlEncode Decode from to clipbard and simple way to use function in a script]]|Quickly Encode and Decode Urlencode|<img src="https://i.imgur.com/F6dlOFG.png">
 | [covid-argos](https://github.com/stagehand17/covid-argos) | Shows data from https://github.com/ahmadawais/corona-cli in your GNOME menubar | <a href="https://raw.githubusercontent.com/stagehand17/covid-argos/master/screens/covid-19_top15_states.png"><img src="https://raw.githubusercontent.com/stagehand17/covid-argos/master/screens/covid-19_top15_states.png" alt="covid-19_top15-states screenshot" /></a> |
-    
+| [odoo-cal](https://github.com/oyale/argos-scripts/) | Show next events in Odoo calendar ||
